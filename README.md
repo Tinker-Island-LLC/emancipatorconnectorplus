@@ -6,7 +6,7 @@ Public downloads and documentation for **Emancipator Connector+**.
 
 Grab the latest build from the [Releases](https://github.com/Tinker-Island-LLC/emancipatorconnectorplus/releases) page.
 
-Each release includes an `EmancipatorConnectorPlus-vX.Y.Z.zip` built from the private source repository (obfuscated Release win-x64 package).
+Each release includes an `EmancipatorConnectorPlus-vX.Y.Z.zip` built from the private source repository.
 
 ## Source
 
