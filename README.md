@@ -74,6 +74,16 @@ This is the most common setup. The device creates its own WiFi access point:
 4. **Join the device's WiFi network** from your PC's network settings using the displayed SSID and the password: embeddedrocks.  
 5. Once your PC is connected to the device's network, the app continues automatically to finish creating the session.
 
+### Local Network (home / router WiFi)
+
+Instead of joining the device hotspot every time, you can put the MLM2 on the same local WiFi as your PC (same path as the official Rapsodo app / firmware):
+
+1. Connect once normally so the Bluetooth address is saved.
+2. Ensure this PC is already on your home/club WiFi (the same LAN the device will join). Stay on that network during setup — do not join the device hotspot.
+3. Open **Settings → Device Network**, choose **Local Network**, refresh the WiFi list (device `ScanNetworks` over Bluetooth when a BLE session is ready; otherwise this PC’s WiFi list), select the SSID, enter the password, and click **Connect device to this network**.
+4. Connect tears down the ZMQ session (Rapsodo `safeRHostDisconnection`), reconnects Bluetooth Auth:1, then provisions over BLE: `ConnectNetwork` (SSID + encrypted password) → Client mode (`ChangeDevConnection` / `switchwifi.sh cli`). It saves the LAN IP from `ClientIpAddress`, then reconnects ZMQ and restores the session.
+5. Keep **Local Network** selected. Later startups always use Bluetooth (skip-Bluetooth is Hotspot-only) to read the device LAN IP from `ClientIpAddress`, then connect ZMQ on that address.
+
 ---
 
 ### Wired (USB Ethernet)
