@@ -1,6 +1,6 @@
 # Emancipator Connector+ Plugins
 
-Third-party plugins are in-process .NET 8 assemblies loaded from a fixed `Plugins` folder next to the app. Plugins are **off by default** — pass `--plugins` (or `--putting-sim`) to load them and show the **Plugins** button.
+Third-party plugins are in-process .NET 8 assemblies loaded from a fixed `Plugins` folder next to the app. The host loads plugins at every startup; the **Plugins** title-bar button appears when at least one loaded plugin registers a UI panel.
 
 The public ABI is **`EmancipatorConnectorPlus.PluginContracts` only**. Plugins are **subscribe-only** for device data: they receive Emancipator DTOs for Bluetooth, ZMQ, and putting-camera events, and cannot send device commands.
 
@@ -24,7 +24,7 @@ The public ABI is **`EmancipatorConnectorPlus.PluginContracts` only**. Plugins a
 <AppDir>/Plugins/<YourPluginFolder>/ui/          ← optional HTML/JS/CSS
 ```
 
-6. Run the app with `--plugins`.
+6. Run the app — plugins in `Plugins/` are discovered and loaded automatically.
 
 Optional per-plugin data folder (created by the host from your plugin `Id`):
 
@@ -101,7 +101,7 @@ Samples:
 
 | Rule | Detail |
 |------|--------|
-| Opt-in | `--plugins` (default off). `--putting-sim` also enables plugins. |
+| Loading | Always on at startup — no CLI flag required. |
 | Root | `<AppDir>/Plugins/` only (no arbitrary paths). |
 | Discovery | Each **subfolder** under `Plugins/` is scanned for `*.dll` (top-level only). Loose DLLs directly in `Plugins/` are also accepted. |
 | Entry type | Concrete `IEmancipatorPlugin` with a public parameterless constructor. If multiple types exist in one assembly, the first is used and a warning is logged. |

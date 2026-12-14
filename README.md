@@ -111,26 +111,16 @@ If no app license is found, the splash shows **Join Discord for a license** and 
 
 ## 4. Signing In (Authentication)
 
-The app requires a **Rapsodo account** with an active MLM2PRO Premium Membership. Sign-in happens on the **startup splash**. There are two ways to authenticate:
+The app requires a **Rapsodo account** with an active MLM2PRO Premium Membership. Emancipator does not ask for your email, password, or a pasted token. It reads the login JWT from the Rapsodo device manager after `deviceManagerServer` is running (`Auth.FindAccessToken`).
 
-### Option A: Email and Password
+Sign in with the **Rapsodo PC app** before launching Emancipator, or when the startup splash asks you to:
 
-Enter the email and password associated with your Rapsodo account.
+1. Open the Rapsodo PC app and sign in.
+2. Return to the Emancipator splash and choose **Retry**.
 
-### Option B: JWT Token
+If the device manager has no Rapsodo session, Emancipator stops `deviceManagerServer.exe` so the Rapsodo PC app can sign in. Close Rapsodo Golf after signing in, then choose **Retry**. Emancipator will not start its server while `RapsodoGolf.exe` is still running, because that process keeps its own device manager alive. Quit leaves startup.
 
-If you prefer not to enter your password directly, you can paste a JWT token from Rapsodo Cloud:
-
-1. Log in at [golf-cloud.rapsodo.com](https://golf-cloud.rapsodo.com).
-2. Open DevTools (F12) and go to **Network** > **Fetch/XHR**.
-3. Click on any request and copy the `Authorization` header value (starts with `JWT`).
-4. Paste the JWT token into the "JWT token" field on the splash.
-
-### Credential persistence
-
-- After a successful sign-in, the app saves a validated JWT to `%AppData%\EmancipatorConnectorPlus\harness-settings.json`.
-- On subsequent launches, the saved JWT is reused automatically (no re-login needed until it expires).
-- When a JWT is saved, any previously stored password is cleared.
+After a token is returned, Emancipator checks it against your Rapsodo profile and requires an active Premium membership. A membership problem is shown on the splash with the same Retry and Quit buttons. The login JWT is not saved in harness settings.
 
 ---
 
@@ -239,6 +229,8 @@ In **Settings > General**:
 After each shot, ball data (speed, launch angle, spin, etc.) and club data (club speed, attack angle, club path) are automatically forwarded to GSPro. The status strip shows the connection state, and you can replay the last shot to GSPro from shot history.
 
 Close **GSPConnect.exe** if it is running — Emancipator Connector+ acts as the connector and will conflict with running OpenAPI connector or Rapsodo connectors. Emancipator attempts to detect and if it does, it will wait until the GSPro connector is closed.
+
+Close **Rapsodo Golf** (`RapsodoGolf.exe`) as well. It starts its own device manager and cannot run at the same time as Emancipator. The camera UI stays on a waiting dialog until that process exits.
 
 ---
 
@@ -445,8 +437,8 @@ These shortcuts work while the camera UI window is focused:
 ### App license issues
 
 - The `emancipator-license.json` file must be in the app folder, a parent package folder, or `%AppData%\EmancipatorConnectorPlus\`.
-- Device licenses may be named `mlm2-license.json` or `mlm2-license-<SERIAL>.json`.
 - The license is bound to a specific email and MLM2 serial number. The device serial must match.
+- Sign into a Rapsodo account in the app. The device must already be on the network. There is no separate device license file.
 - Check the license expiry date. Expired licenses require a new one — join Discord if you need a replacement: [https://discord.gg/8caSGjSy4z](https://discord.gg/8caSGjSy4z).
 
 ### App flashes / exits immediately (no window)
