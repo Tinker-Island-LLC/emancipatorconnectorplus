@@ -1,10 +1,10 @@
 {
-  "version": "0.9.4",
-  "tag": "v0.9.4-release",
+  "version": "0.9.5",
+  "tag": "v0.9.5-release",
   "mandatory": false,
-  "url": "https://github.com/Tinker-Island-LLC/emancipatorconnectorplus/releases/download/v0.9.3-release/EmancipatorConnectorPlus-v0.9.3-release.zip",
-  "sha256": "a908ea6e9a01e17afbf5ec43dbf50d804553b1b645c39fc882de5dfe5af87173",
-  "sizeBytes": 107889211,
-  "notes": "Emancipator Connector+ v0.9.3-release",
-  "publishedAt": "2026-12-14T18:29:22.2473181Z"
+  "url": "https://github.com/Tinker-Island-LLC/emancipatorconnectorplus/releases/download/v0.9.5-release/EmancipatorConnectorPlus-v0.9.5-release.zip",
+  "sha256": "3b735dd26c82e5162b79de44d7497d5b1872b03ff2d49a3838cdb2bb4b343de6",
+  "sizeBytes": 107894031,
+  "notes": "Emancipator Connector+ v0.9.5-release",
+  "publishedAt": "2026-12-27T20:46:06.3353130Z"
 }
