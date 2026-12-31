@@ -215,10 +215,10 @@ The app connects to GSPro's to send shot data in real time.  Make sure to add An
 
 In **Settings > General**:
 
-- **IP Address** — machine running GSPro (leave blank for localhost).
-- **GSPro path** — browse to `gspro.exe` if needed.
-- **Start GSPro automatically at app startup**
-- **Retry GSPro connection automatically** — reconnects in the background and hides the Connect button when enabled.
+- **IP Address** — simulator host (leave blank for localhost).
+- **Retry connection automatically** — reconnects in the background and hides the Connect button when enabled.
+
+GSPro-specific options (**GSPro path**, **Start GSPro automatically at app startup**, replay-plugin install, mirror impact replay, voice commands) live in the separate **GSPro** group in Settings > General, which is only shown when GSPro is detected on this machine.
 
 ### Sending shot data
 
@@ -311,12 +311,19 @@ Open via the **Settings** button in the title bar. The settings dialog has **thr
 
 ### General Tab
 
-**GSPro Connection**
+**Simulator Connection** (generic — not tied to any one simulator app)
 
-- **IP Address** — IP of the machine running GSPro (leave blank for localhost).
+- **Connector** — Direct (port 9050), OpenAPI connector, or Pureplay Connect (port 9760).
+- **IP Address** — simulator host (leave blank for localhost).
+- **Retry connection automatically**
+
+**GSPro** (only shown when GSPro is installed/detected on this machine)
+
 - **GSPro path** — path to `gspro.exe` (browse or leave blank to auto-detect).
-- **Retry GSPro connection automatically**
 - **Start GSPro automatically at app startup**
+- **Install replay plugin…** — installs BepInEx + the EmancipatorReplay plugin into GSPro.
+- **Mirror impact replay into GSPro** — show the impact replay inside the GSPro UI.
+- Voice commands sent to GSPro.
 
 **Shot History**
 
