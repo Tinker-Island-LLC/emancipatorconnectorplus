@@ -66,13 +66,9 @@ This is the most common setup. The device creates its own WiFi access point:
 
 1. **Power on** the MLM2 Pro and wait for it to become discoverable.
 2. **Disconnect** the MLM2 from the Rapsodo phone app if connected (the device can only pair with one host at a time).
-3. Launch the app. It will:
-  - **BLE scan** to find the MLM2 (or use a previously saved BLE address).
-  - **Connect over BLE** and establish an encrypted session.
-  - **Switch the device to AP mode**, creating a WiFi hotspot.
-  - **Display the SSID and password** in the startup splash or console.
-4. **Join the device's WiFi network** from your PC's network settings using the displayed SSID and the password: embeddedrocks.  
-5. Once your PC is connected to the device's network, the app continues automatically to finish creating the session.
+3. Launch the app. It scans for the device over TCP first (saved IP, LAN scan, wired `192.168.36.1`, hotspot `192.168.35.1`).
+4. **Firmware 6.0.9 boots with WiFi off**, so the device may not answer any TCP scan. When that happens the startup splash offers **Enable WiFi via Bluetooth**: tick the checkbox and choose **Just Once** (this launch only) or **Always** (saved; later launches enable WiFi automatically whenever a scan fails). The app then scans BLE for `MLM2-<serial>`, connects via `deviceManagerServer`, switches the device to AP mode, and joins the hotspot from this PC automatically (falling back to a "join this SSID" splash wait if Windows blocks the automatic join).
+5. Once your PC is connected to the device's network, the app continues automatically to finish creating the session. The hotspot password is `embeddedrocks` if you need to join manually.
 
 ### Local Network (home / router WiFi)
 
